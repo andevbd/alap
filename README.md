@@ -5,7 +5,7 @@
 # Alap — Talk to a stranger. Leave no trace.
 
 Anonymous stranger chat for the whole world. No account, no history —
-pick a country, tap start, talk for 15 minutes. When the chat ends,
+pick a country, tap start, talk as long as you like. When the chat ends,
 every message deletes itself.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-00a86b?style=for-the-badge)](LICENSE)
@@ -44,7 +44,7 @@ every message deletes itself.
 | Truly anonymous | No sign-up, no name, no profile. You are just a stranger. |
 | Self-deleting chats | Messages are erased the moment a chat ends. Nothing is stored. |
 | Country matching | Chat worldwide, or pick one country and meet only people from there. |
-| 15-minute limit | Every chat ends after 15 minutes — short, honest, no getting stuck. |
+| No time limit | Talk as long as you both want — no timer cutting you off. |
 | Numbers and links blocked | Phone numbers and links are stopped automatically for safety. |
 | Rich chat | Typing indicator, seen ticks, reply/quote, custom reactions, report and next. |
 | Beautiful UI | Light/dark theme, animations, sounds, fully responsive. |
@@ -129,7 +129,7 @@ After modifying, run `npm run build` again and re-upload `dist/`
 
 - There are **no accounts** and **no database of users**.
 - A chat lives only in temporary storage with a short TTL.
-- Pressing **Next**, **Report**, leaving, or hitting the **15-minute** limit
+- Pressing **Next**, **Report**, or leaving
   deletes the messages immediately.
 - Phone numbers and links are blocked so nobody can pull you off-site.
 

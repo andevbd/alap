@@ -3,7 +3,7 @@
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
-const MAX_CHAT_MINUTES = 15;
+const MAX_CHAT_MINUTES = 12 * 60;
 const SESSION_TTL = (MAX_CHAT_MINUTES + 5) * 60;
 const USER_TTL = 90;
 const STALE_MS = 15000;

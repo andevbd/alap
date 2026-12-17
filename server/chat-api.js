@@ -1,7 +1,7 @@
 import { getStore } from './store.js';
 const store = new Proxy({}, { get: (_, k) => getStore()[k].bind(getStore()) });
 
-export const MAX_CHAT_MINUTES = 15;
+export const MAX_CHAT_MINUTES = 12 * 60;
 const SESSION_TTL = (MAX_CHAT_MINUTES + 5) * 60;
 const USER_TTL = 90;
 const STALE_MS = 15000;

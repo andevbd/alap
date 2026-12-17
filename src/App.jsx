@@ -77,7 +77,7 @@ const FEATURES = [
   ['shield', 'Truly anonymous', 'No account, no name, no profile. You are just a stranger — exactly how it should be.'],
   ['trash', 'Deleted when you leave', 'Every message is erased the moment the chat ends. Nothing is kept, nothing can leak.'],
   ['globe', 'Any country you like', 'Chat with the whole world, or pick one country and meet people only from there.'],
-  ['timer', '15 minutes, then gone', 'Each chat lasts at most 15 minutes. Short, honest, and impossible to get stuck in.'],
+  ['timer', 'No time limit', 'Talk as long as you both want. The chat only ends when one of you leaves.'],
   ['block', 'Numbers & links blocked', 'Phone numbers and links are stopped automatically, so nobody can drag you off-site.'],
   ['bolt', 'Instant matching', 'One tap and you are talking. No sign-up wall, no waiting room, no nonsense.']
 ];
@@ -85,13 +85,13 @@ const FEATURES = [
 const STEPS = [
   ['1', 'Pick your country', 'Tell Alap where you are and who you want to meet — worldwide or one country.'],
   ['2', 'Tap Start chatting', 'You are matched with a random stranger in seconds. Say hello.'],
-  ['3', 'Leave no trace', 'Press Next or let the 15 minutes run out. The whole conversation disappears.']
+  ['3', 'Leave no trace', 'Press Next whenever you are done. The whole conversation disappears.']
 ];
 
 const FAQS = [
   ['Do I need an account?', 'No. There is no sign-up, no email, no password. Open Alap, tap Start, and you are chatting.'],
-  ['Are my chats saved?', 'No. Messages exist only while the chat is alive and are deleted as soon as it ends — by Next, report, leaving, or the 15-minute limit.'],
-  ['Why only 15 minutes?', 'A short limit keeps chats fresh and safe. If the conversation is great, start a new one and hope fate matches you again.'],
+  ['Are my chats saved?', 'No. Messages exist only while the chat is alive and are deleted as soon as it ends — by Next, report, or leaving.'],
+  ['Is there a time limit?', 'No. Talk as long as you like — there is no timer cutting you off. The chat ends only when one of you presses Next or leaves.'],
   ['Can I choose who I talk to?', 'You choose the country, fate chooses the person. Pick worldwide for anyone on Earth, or one country to meet people from there.'],
   ['What if someone is rude?', 'Tap Report. The chat ends instantly, the messages are deleted, and you are matched with someone new.']
 ];
@@ -107,8 +107,6 @@ export default function App() {
   const [messages, setMessages] = useState([]);
   const [typing, setTyping] = useState(false);
   const [partnerSeen, setPartnerSeen] = useState(0);
-  const [expiresAt, setExpiresAt] = useState(0);
-  const [left, setLeft] = useState(0);
   const [endReason, setEndReason] = useState('');
   const [draft, setDraft] = useState('');
   const [replyTo, setReplyTo] = useState(null);
@@ -140,7 +138,6 @@ export default function App() {
           if (screenRef.current !== 'chat') sounds.match();
           setScreen('chat');
           setPartnerCountry(r.partnerCountry);
-          setExpiresAt(r.expiresAt);
           setTyping(!!r.partnerTyping);
           setPartnerSeen(r.partnerSeenUpTo || 0);
           setMessages((prev) => {
@@ -173,14 +170,6 @@ export default function App() {
   }, [screen === 'waiting' || screen === 'chat']);
 
   useEffect(() => {
-    if (screen !== 'chat' || !expiresAt) return;
-    const tick = () => setLeft(Math.max(0, Math.floor((expiresAt - Date.now()) / 1000)));
-    tick();
-    const id = setInterval(tick, 500);
-    return () => clearInterval(id);
-  }, [screen, expiresAt]);
-
-  useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, typing, screen]);
@@ -194,7 +183,6 @@ export default function App() {
       if (r.status === 'matched') {
         sounds.match();
         setPartnerCountry(r.partnerCountry);
-        setExpiresAt(r.expiresAt);
         setMessages(r.messages || []);
         setScreen('chat');
       }
@@ -210,7 +198,6 @@ export default function App() {
       if (r.status === 'matched') {
         sounds.match();
         setPartnerCountry(r.partnerCountry);
-        setExpiresAt(r.expiresAt);
         setMessages(r.messages || []);
         setScreen('chat');
       }
@@ -271,7 +258,6 @@ export default function App() {
     api('react', { msgId: msg.id, reaction }).catch(() => {});
   };
 
-  const mmss = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
   const countryOptions = COUNTRIES.map((c) => ({ value: c.code, label: c.name, flag: flagUrl(c.code) }));
   const prefOptions = [
     { value: 'world', label: 'Worldwide', flag: null },
@@ -326,7 +312,7 @@ export default function App() {
               <h1>Talk to a stranger.<br /><em>Leave no trace.</em></h1>
               <p className="hero-sub">
                 Alap matches you with a random person anywhere on Earth for a
-                15-minute conversation. No account, no history — when the chat
+                conversation with no time limit. No account, no history — when the chat
                 ends, every word disappears with it.
               </p>
 
@@ -359,7 +345,7 @@ export default function App() {
                     <strong>Stranger</strong>
                     <small>Somewhere on Earth</small>
                   </div>
-                  <span className="phone-timer">14:32</span>
+                  <span className="phone-timer">Anonymous</span>
                 </div>
                 <div className="phone-body">
                   <div className="bubble in">Hey! Where are you chatting from? 👋</div>
@@ -375,7 +361,7 @@ export default function App() {
               </div>
               <div className="float-chip chip-a"><Icon name="trash" size={16} /> Auto-deleted</div>
               <div className="float-chip chip-b"><Icon name="globe" size={16} /> Worldwide</div>
-              <div className="float-chip chip-c"><Icon name="timer" size={16} /> 15 min max</div>
+              <div className="float-chip chip-c"><Icon name="timer" size={16} /> No time limit</div>
             </div>
           </section>
 
@@ -460,11 +446,7 @@ export default function App() {
                 {partnerCountry ? countryName(partnerCountry) : ''}
               </span>
             </div>
-            {screen === 'chat' && (
-              <span className={'chat-timer' + (left <= 60 ? ' danger' : '')}>
-                <Icon name="timer" size={15} /> {mmss}
-              </span>
-            )}
+            
             <button className="bar-btn" onClick={() => next('report')} title="Report">
               <Icon name="flag" size={17} /><span>Report</span>
             </button>
@@ -525,8 +507,7 @@ export default function App() {
               <div className="ended-card">
                 <img src="/logo.svg" alt="" />
                 <h3>
-                  {endReason === 'time' ? 'Time is up — 15 minutes gone'
-                    : endReason === 'reported' ? 'Reported. Chat ended.'
+                  {endReason === 'reported' ? 'Reported. Chat ended.'
                     : 'The stranger left'}
                 </h3>
                 <p>Every message from that chat has been deleted.</p>
