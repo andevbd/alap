@@ -218,7 +218,7 @@ export default function App() {
   };
 
   const next = async (action = 'next') => {
-    sounds.click();
+    sounds.change();
     setMessages([]); setReplyTo(null); setReactFor(null); setTyping(false);
     setScreen('waiting');
     try {
@@ -295,6 +295,7 @@ export default function App() {
       return;
     }
     if (listening) {
+      sounds.voiceStop();
       recRef.current?.stop();
       setListening(false);
       return;
@@ -306,7 +307,7 @@ export default function App() {
     rec.continuous = true;
     let base = draft ? draft.trim() + ' ' : '';
     let finalText = '';
-    rec.onstart = () => { setListening(true); sounds.click(); };
+    rec.onstart = () => { setListening(true); sounds.voiceStart(); };
     rec.onresult = (e) => {
       let interim = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -511,7 +512,7 @@ export default function App() {
             <img className="avatar-img" src="/avatar-anon.svg" alt="" />
             <div className="chat-bar-info">
               <strong>Stranger</strong>
-              <span className="online-dot">Anonymous chat</span>
+              <span className="online-dot">{typing && screen === 'chat' ? 'typing…' : 'Anonymous chat'}</span>
             </div>
             
             <button className="bar-btn next-btn" onClick={() => next('next')}>
@@ -557,10 +558,6 @@ export default function App() {
                           onClick={() => { setReplyTo(m); setReactFor(null); sounds.click(); }}>
                           <Icon name="reply" size={17} /> Reply
                         </button>
-                        <button className="react-reply"
-                          onClick={() => { navigator.clipboard?.writeText(m.text); setReactFor(null); sounds.click(); }}>
-                          <Icon name="copy" size={16} /> Copy
-                        </button>
                       </div>
                     )}
                   </div>
@@ -579,6 +576,7 @@ export default function App() {
             )}
             {typing && screen === 'chat' && (
               <div className="msg-row">
+                <img className="msg-avatar" src="/avatar-anon.svg" alt="" />
                 <div className="msg typing-msg"><span /><span /><span /></div>
               </div>
             )}
@@ -614,7 +612,7 @@ export default function App() {
               {emojiOpen && (
                 <div className="emoji-row">
                   {['😀','😂','😍','😎','🤔','😴','🥳','😭','🔥','❤️','👍','🙏','🎉','👀','💯','🤝'].map((e) => (
-                    <button key={e} onClick={() => { setDraft(draft + e); sounds.click(); }}>
+                    <button key={e} onClick={() => { setDraft(draft + e); sounds.pop(); }}>
                       {renderText(e)}
                     </button>
                   ))}

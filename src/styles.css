@@ -574,3 +574,15 @@ img { user-select: none; }
 }
 [data-theme="dark"] .lang-chip { color: #4fe0b2; }
 .lang-chip:hover { transform: translateY(-2px); border-color: var(--brand); }
+
+.react-bar {
+  max-width: calc(100vw - 32px); flex-wrap: nowrap;
+  left: 0; right: auto;
+}
+.msg-row.mine .react-bar { left: auto; right: 0; }
+.react-bar button { flex: none; }
+@media (max-width: 480px) {
+  .react-bar { gap: 2px; padding: 6px 8px; }
+  .react-bar button svg { width: 27px; height: 27px; }
+}
+.messages { overflow-x: hidden; }

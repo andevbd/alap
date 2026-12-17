@@ -32,5 +32,9 @@ export const sounds = {
   receive: () => { tone(880, 0, 0.1, 'sine', 0.07); tone(1174, 0.07, 0.14, 'sine', 0.06); },
   match: () => [523, 659, 784].forEach((f, i) => tone(f, i * 0.09, 0.18, 'triangle', 0.08)),
   end: () => { tone(440, 0, 0.16, 'sine', 0.06); tone(330, 0.12, 0.22, 'sine', 0.06); },
-  react: () => tone(990, 0, 0.09, 'triangle', 0.07)
+  react: () => { tone(990, 0, 0.08, 'triangle', 0.07); tone(1320, 0.05, 0.1, 'triangle', 0.05); },
+  pop: () => tone(740, 0, 0.06, 'triangle', 0.05),
+  change: () => { tone(660, 0, 0.08, 'sine', 0.06); tone(990, 0.06, 0.1, 'sine', 0.06); },
+  voiceStart: () => { tone(587, 0, 0.09, 'sine', 0.06); tone(880, 0.07, 0.11, 'sine', 0.06); },
+  voiceStop: () => { tone(880, 0, 0.08, 'sine', 0.05); tone(587, 0.06, 0.1, 'sine', 0.05); }
 };
