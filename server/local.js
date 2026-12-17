@@ -1,6 +1,3 @@
-// Localhost / Termux server: serves the built site (dist/) + /api/chat.
-// Run: npm run build && npm start   →   http://localhost:3000
-// Same WiFi-র অন্য ফোন থেকে টার্মিনালে দেখানো 192.168.x.x ঠিকানায় ঢোকা যাবে।
 import http from 'http';
 import fs from 'fs';
 import path from 'path';

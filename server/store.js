@@ -1,12 +1,3 @@
-// Storage layer — one tiny interface (get/set/del) for every host:
-// - Cloudflare: a single Durable Object (worker/index.js) holds this
-//   in-memory store. NOT Workers KV: KV free allows only 1,000 writes/day
-//   and changes can take 60s+ to appear in other locations, so live chat
-//   matching/messages would break.
-// - Vercel: Upstash Redis (free) via REST env vars
-// - Localhost / Termux: in-memory Map, nothing on disk
-// Chat data always carries a TTL and is deleted when a chat ends.
-
 class MemoryStore {
   constructor() { this.kv = new Map(); }
   async get(key) {
@@ -56,8 +47,6 @@ export function initStore(env = {}) {
   if (url && token) {
     current = new RedisStore(url, token);
   } else if (!(current instanceof MemoryStore)) {
-    // Keep the same in-memory store across requests (Durable Object /
-    // local server) — recreating it would wipe the queue and chats.
     current = new MemoryStore();
   }
   return current;

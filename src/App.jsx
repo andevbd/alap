@@ -153,8 +153,6 @@ export default function App() {
             return merged;
           });
           const lastIn = r.messages.filter((m) => m.from !== userId).pop();
-          // Only report seen when it actually changed — sending it on every
-          // poll would double the request count against the free limit.
           if (lastIn && lastIn.ts > seenSentRef.current) {
             seenSentRef.current = lastIn.ts;
             api('seen', { upTo: lastIn.ts }).catch(() => {});
@@ -167,7 +165,7 @@ export default function App() {
         } else if (r.status === 'waiting') {
           setScreen('waiting');
         }
-      } catch { /* retry next tick */ }
+      } catch {}
     };
     poll();
     const id = setInterval(poll, 900);
@@ -254,7 +252,6 @@ export default function App() {
 
   const onDraft = (v) => {
     setDraft(v);
-    // Throttle: one typing request per 2s, not one per keystroke.
     if (Date.now() - typingSentRef.current > 2000) {
       typingSentRef.current = Date.now();
       api('typing', { on: true }).catch(() => {});

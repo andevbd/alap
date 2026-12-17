@@ -1,44 +1,54 @@
 <div align="center">
 
-<img src="public/logo-full.svg" alt="Alap" width="300" />
+<img src="docs/banner.svg" alt="Alap" width="100%" />
 
 # Alap — Talk to a stranger. Leave no trace.
 
-**Anonymous stranger chat for the whole world.** No account, no history —
+Anonymous stranger chat for the whole world. No account, no history —
 pick a country, tap start, talk for 15 minutes. When the chat ends,
 every message deletes itself.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-00a86b.svg)](LICENSE)
-[![React](https://img.shields.io/badge/React-18-00b8a9.svg)](https://react.dev)
-[![Vite](https://img.shields.io/badge/Vite-6-00a86b.svg)](https://vite.dev)
-[![Made by AN DEV BD](https://img.shields.io/badge/Made%20by-AN%20DEV%20BD-067a52.svg)](https://andevbd.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-00a86b?style=for-the-badge)](LICENSE)
+[![React](https://img.shields.io/badge/React-18-20232a?style=for-the-badge&logo=react&logoColor=61dafb)](https://react.dev)
+[![Vite](https://img.shields.io/badge/Vite-6-646cff?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Workers-f38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
+[![PHP](https://img.shields.io/badge/PHP-7.4+-777bb4?style=for-the-badge&logo=php&logoColor=white)](https://php.net)
 
-**[🌐 Live demo](#)** · **[💚 Donate](https://andevbd.com/donate)** · **[🛠️ AN DEV BD](https://andevbd.com)**
+[![Donate](https://img.shields.io/badge/Donate-andevbd.com%2Fdonate-00a86b?style=for-the-badge&logo=heart&logoColor=white)](https://andevbd.com/donate)
+[![AN DEV BD](https://img.shields.io/badge/Made_by-AN_DEV_BD-067a52?style=for-the-badge)](https://andevbd.com)
 
-> 🚀 The live Cloudflare demo link will be added here soon.
+<img src="https://skillicons.dev/icons?i=react,vite,js,cloudflare,php,github" alt="Tech stack" />
+
+**Live demo:** coming soon on Cloudflare
 
 </div>
 
 ---
 
-## ✨ Features
+## Preview
 
-| | |
+<div align="center">
+<img src="docs/preview.svg" alt="Alap preview" width="520" />
+</div>
+
+## Features
+
+| Feature | Description |
 |---|---|
-| 🕵️ **Truly anonymous** | No sign-up, no name, no profile. You are just a stranger. |
-| 🗑️ **Self-deleting chats** | Messages are erased the moment a chat ends. Nothing is stored. |
-| 🌍 **Country matching** | Chat worldwide, or pick one country and meet only people from there. |
-| ⏱️ **15-minute limit** | Every chat ends after 15 minutes — short, honest, no getting stuck. |
-| 🚫 **Numbers & links blocked** | Phone numbers and links are stopped automatically for safety. |
-| 💬 **Rich chat** | Typing indicator, seen ticks, reply/quote, custom reactions, report & next. |
-| 🎨 **Beautiful UI** | Light/dark theme, animations, sounds, fully responsive. |
-| 🔒 **No online counter** | We never show how many people are online. Privacy first. |
+| Truly anonymous | No sign-up, no name, no profile. You are just a stranger. |
+| Self-deleting chats | Messages are erased the moment a chat ends. Nothing is stored. |
+| Country matching | Chat worldwide, or pick one country and meet only people from there. |
+| 15-minute limit | Every chat ends after 15 minutes — short, honest, no getting stuck. |
+| Numbers and links blocked | Phone numbers and links are stopped automatically for safety. |
+| Rich chat | Typing indicator, seen ticks, reply/quote, custom reactions, report and next. |
+| Beautiful UI | Light/dark theme, animations, sounds, fully responsive. |
+| No online counter | We never show how many people are online. Privacy first. |
 
-## 🚀 Install it yourself
+## Install it yourself
 
-Alap runs **anywhere** — pick your favourite:
+Alap runs anywhere — pick your favourite:
 
-### 1️⃣ cPanel shared hosting (easiest, no Node.js needed)
+### cPanel shared hosting (easiest, no Node.js needed)
 
 1. Download this repository as a ZIP (**Code → Download ZIP**) and unzip it.
 2. In cPanel **File Manager**, open `public_html` (or your subdomain folder).
@@ -47,9 +57,9 @@ Alap runs **anywhere** — pick your favourite:
    - `cpanel/.htaccess` → upload as `.htaccess`
 4. Make sure the folder is writable by PHP (755 is fine) — Alap creates an
    `alap-data/` folder by itself and blocks it from the web.
-5. Open your domain. Done! 🎉 PHP 7.4+ is all you need.
+5. Open your domain. Done. PHP 7.4+ is all you need.
 
-### 2️⃣ Cloudflare Workers (free, from GitHub — recommended)
+### Cloudflare Workers (free, from GitHub — recommended)
 
 1. Fork/clone this repo to your GitHub.
 2. Cloudflare Dashboard → **Workers & Pages → Create → Workers → Import a repository** and pick this repo.
@@ -59,22 +69,25 @@ Alap runs **anywhere** — pick your favourite:
    no KV, no database, nothing saved).
 5. Add your domain under the Worker's **Settings → Domains & Routes**.
 
-### 3️⃣ Vercel (free)
+### Vercel (free)
 
 1. Import this repo into Vercel (Vite is auto-detected).
 2. Add **Storage → Upstash Redis** (free) — it sets the env vars automatically.
 3. Deploy.
 
-### 4️⃣ Localhost / Termux / VPS
+### Localhost / Termux / VPS
 
 ```bash
 git clone https://github.com/andevbd/alap.git
 cd alap
-node server/local.js        # dist/ is included, no install needed
-# open http://localhost:3000  (LAN address is printed too)
+node server/local.js
 ```
 
-## 🧑‍💻 Develop / modify
+Open `http://localhost:3000` — the LAN address for other phones on the
+same WiFi is printed in the terminal. The built `dist/` is included,
+so no install step is needed just to run it.
+
+## Develop / modify
 
 The source is plain **JavaScript** — React + Vite on the front, one small
 chat engine shared by every host:
@@ -85,20 +98,21 @@ server/         Chat engine + storage (memory / Upstash Redis)
 api/chat.js     Vercel serverless endpoint
 worker/         Cloudflare Worker + Durable Object (in-memory chat state)
 cpanel/         PHP engine + .htaccess for shared hosting
-public/         Logo & favicon
+public/         Logo and favicon
+docs/           README images
 dist/           Ready-built site (for cPanel / no-build installs)
 ```
 
 ```bash
 npm install
 npm run dev      # develop with hot reload
-npm run build    # production build → dist/ (minified, hashed assets)
+npm run build    # production build -> dist/ (minified, hashed assets)
 ```
 
-> After modifying, run `npm run build` again and re-upload `dist/`
-> (or just push to GitHub — Cloudflare/Vercel rebuild automatically).
+After modifying, run `npm run build` again and re-upload `dist/`
+(or just push to GitHub — Cloudflare/Vercel rebuild automatically).
 
-## 🔐 How privacy works
+## How privacy works
 
 - There are **no accounts** and **no database of users**.
 - A chat lives only in temporary storage with a short TTL.
@@ -106,14 +120,14 @@ npm run build    # production build → dist/ (minified, hashed assets)
   deletes the messages immediately.
 - Phone numbers and links are blocked so nobody can pull you off-site.
 
-## 💚 Support the project
+## Support the project
 
 Alap is free and open source. If it helped you, consider supporting
 **AN DEV BD** so we can keep building free tools:
 
-**[👉 Donate at andevbd.com/donate](https://andevbd.com/donate)**
+**[Donate at andevbd.com/donate](https://andevbd.com/donate)**
 
-## 📄 License
+## License
 
 [MIT](LICENSE) — free to use, modify and host. A credit to
 [AN DEV BD](https://andevbd.com) is appreciated.
@@ -121,5 +135,9 @@ Alap is free and open source. If it helped you, consider supporting
 ---
 
 <div align="center">
-Made with 💚 by <a href="https://andevbd.com"><b>AN DEV BD</b></a>
+
+<img src="public/logo.svg" alt="Alap" width="54" />
+
+Made by **[AN DEV BD](https://andevbd.com)**
+
 </div>

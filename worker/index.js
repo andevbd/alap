@@ -1,15 +1,3 @@
-// Cloudflare Worker: serves the built site (Workers Static Assets, dist/)
-// and routes POST /api/chat to one global Durable Object.
-//
-// Why a Durable Object and not Workers KV:
-// - KV free plan allows only 1,000 writes/day; every poll/typing/seen
-//   update is a write, so one 15-minute chat would burn the whole day.
-// - KV is eventually consistent (changes may take 60s+ to show in other
-//   locations), so matching and messages would appear late or never.
-// A single Durable Object is strongly consistent and keeps chat state in
-// memory only — nothing is written to any database, and state disappears
-// when the object goes idle. While anyone is waiting/chatting they poll
-// every ~1s, which keeps the object awake.
 import { handleChat } from '../server/chat-api.js';
 import { initStore } from '../server/store.js';
 
@@ -22,8 +10,6 @@ export class AlapRoom {
   }
 
   fetch(request) {
-    // Serialize requests so two people pressing Start at the same moment
-    // cannot both grab the same waiting stranger.
     const run = async () => {
       try {
         const body = await request.json();

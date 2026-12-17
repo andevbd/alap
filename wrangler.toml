@@ -2,17 +2,12 @@ name = "alap"
 main = "worker/index.js"
 compatibility_date = "2026-12-01"
 
-# Built site (npm run build -> dist/) served by Workers Static Assets.
-# /api/* always runs the Worker first so chat requests reach the
-# Durable Object instead of the static files.
 [assets]
 directory = "dist"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
 run_worker_first = ["/api/*"]
 
-# One global Durable Object holds the queue + live chats in memory.
-# No KV namespace to create, no database, nothing saved.
 [[durable_objects.bindings]]
 name = "ALAP_ROOM"
 class_name = "AlapRoom"

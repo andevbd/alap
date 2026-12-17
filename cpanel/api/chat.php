@@ -1,8 +1,4 @@
 <?php
-// Alap chat engine — PHP version for cPanel shared hosting.
-// Same rules as the Node version: 15-minute chats, messages deleted
-// when the chat ends, no accounts, no online counter.
-// Storage: JSON files in ../alap-data (blocked from the web by .htaccess).
 
 header('Content-Type: application/json');
 header('Cache-Control: no-store');

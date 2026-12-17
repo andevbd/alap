@@ -1,4 +1,3 @@
-// Tiny synthesized UI sounds (WebAudio) — no audio files needed.
 let ctx = null;
 let muted = localStorage.getItem('alap-muted') === '1';
 
@@ -24,7 +23,7 @@ function tone(freq, start, dur, type = 'sine', gain = 0.08) {
     osc.connect(g).connect(ctx.destination);
     osc.start(t);
     osc.stop(t + dur + 0.02);
-  } catch { /* sound is optional */ }
+  } catch {}
 }
 
 export const sounds = {

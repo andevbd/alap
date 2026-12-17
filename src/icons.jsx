@@ -1,5 +1,3 @@
-// Inline SVG icons (Lucide-style line icons) + hand-drawn reaction faces.
-// No emoji anywhere in the UI.
 const PATHS = {
   chat: ['M7.9 20A9 9 0 1 0 4 16.1L2 22Z'],
   send: ['m22 2-7 20-4-9-9-4Z', 'M22 2 11 13'],
@@ -51,7 +49,6 @@ export function Icon({ name, size = 20, className }) {
   );
 }
 
-// Hand-drawn reaction faces — custom SVG, not emoji.
 export function ReactionIcon({ name, size = 26 }) {
   const common = { width: size, height: size, viewBox: '0 0 48 48', 'aria-hidden': true };
   switch (name) {

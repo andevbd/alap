@@ -1,4 +1,3 @@
-// Vercel serverless endpoint: POST /api/chat
 import { handleChat } from '../server/chat-api.js';
 
 export default async function handler(req, res) {

@@ -1,10 +1,3 @@
-// Alap chat engine — plain HTTP polling, so it runs on Vercel
-// (no WebSocket needed) and on localhost/Termux with the same code.
-//
-// Rules:
-// - One chat lasts at most MAX_CHAT_MINUTES (15). Then it ends for both.
-// - Messages live only for the chat and are deleted when it ends
-//   (TTL as a safety net). No accounts, no history, no online counter.
 import { getStore } from './store.js';
 const store = new Proxy({}, { get: (_, k) => getStore()[k].bind(getStore()) });
 
@@ -24,7 +17,6 @@ const QUEUE = 'alap:queue';
 const now = () => Date.now();
 const rid = () =>
   Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
-
 
 async function queueAll() { return (await store.get(QUEUE)) || []; }
 async function queueSave(q) { await store.set(QUEUE, q, 300); }
@@ -51,7 +43,6 @@ function compatible(a, b) {
 }
 
 async function findPartner(userId, me) {
-  // leave any previous session / queue spot
   if (me.session) {
     const old = await store.get(sKey(me.session));
     if (old && !old.ended) await endSession(old, 'left');

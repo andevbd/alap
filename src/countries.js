@@ -1,4 +1,3 @@
-// Country list for matching. Flag images come from flagcdn.com.
 export const COUNTRIES = [
   ['BD', 'Bangladesh'], ['IN', 'India'], ['PK', 'Pakistan'], ['NP', 'Nepal'],
   ['LK', 'Sri Lanka'], ['MM', 'Myanmar'], ['BT', 'Bhutan'], ['MV', 'Maldives'],
