@@ -9,6 +9,7 @@
     "start": "node server/local.js"
   },
   "dependencies": {
+    "lucide-react": "^1.94.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -17,7 +18,7 @@
     "vite": "^6.0.7",
     "wrangler": "^4.0.0"
   },
-  "description": "Alap \u2014 anonymous stranger chat. No account, no history, 15-minute self-deleting chats.",
+  "description": "Alap — anonymous stranger chat. No account, no history, 15-minute self-deleting chats.",
   "license": "MIT",
   "homepage": "https://github.com/andevbd/alap",
   "repository": {

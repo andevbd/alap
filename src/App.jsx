@@ -112,6 +112,7 @@ export default function App() {
   const [replyTo, setReplyTo] = useState(null);
   const [reactFor, setReactFor] = useState(null);
   const [notice, setNotice] = useState('');
+  const [listening, setListening] = useState(false);
   const scrollRef = useRef(null);
   const screenRef = useRef(screen);
   screenRef.current = screen;
@@ -256,6 +257,31 @@ export default function App() {
     setMessages((m) => m.map((x) => x.id === msg.id
       ? { ...x, reaction: x.reaction === reaction ? null : reaction } : x));
     api('react', { msgId: msg.id, reaction }).catch(() => {});
+  };
+
+
+  const startVoice = () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      setNotice('Voice typing is not supported in this browser. Try Chrome.');
+      setTimeout(() => setNotice(''), 3500);
+      return;
+    }
+    if (listening) return;
+    const rec = new SR();
+    rec.lang = navigator.language || 'en-US';
+    rec.interimResults = true;
+    rec.continuous = false;
+    const base = draft ? draft.trim() + ' ' : '';
+    rec.onstart = () => { setListening(true); sounds.click(); };
+    rec.onresult = (e) => {
+      let text = '';
+      for (const r of e.results) text += r[0].transcript;
+      setDraft(base + text);
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
   };
 
   const countryOptions = COUNTRIES.map((c) => ({ value: c.code, label: c.name, flag: flagUrl(c.code) }));
@@ -441,10 +467,7 @@ export default function App() {
             <span className="avatar"><Icon name="user" size={18} /></span>
             <div className="chat-bar-info">
               <strong>Stranger</strong>
-              <span>
-                {partnerCountry && <img className="flag" src={flagUrl(partnerCountry)} alt="" />}
-                {partnerCountry ? countryName(partnerCountry) : ''}
-              </span>
+              <span className="online-dot">Anonymous chat</span>
             </div>
             
             <button className="bar-btn" onClick={() => next('report')} title="Report">
@@ -485,7 +508,7 @@ export default function App() {
                       <div className="react-bar">
                         {REACTIONS.map((r) => (
                           <button key={r} onClick={() => react(m, r)} aria-label={r}>
-                            <ReactionIcon name={r} size={26} />
+                            <ReactionIcon name={r} size={32} />
                           </button>
                         ))}
                         <button className="react-reply"
@@ -536,11 +559,15 @@ export default function App() {
               <div className="composer">
                 <input
                   value={draft}
-                  placeholder="Type a message…"
+                  placeholder={listening ? 'Listening… speak now' : 'Type a message…'}
                   maxLength={1000}
                   onChange={(e) => onDraft(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') send(); }}
                 />
+                <button className={'mic-btn' + (listening ? ' listening' : '')}
+                  onClick={startVoice} aria-label="Voice typing" title="Voice typing">
+                  <Icon name="mic" size={20} />
+                </button>
                 <button className="send-btn" onClick={send} disabled={!draft.trim()} aria-label="Send">
                   <Icon name="send" size={19} />
                 </button>
