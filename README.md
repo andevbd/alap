@@ -19,7 +19,13 @@ every message deletes itself.
 
 <img src="https://skillicons.dev/icons?i=react,vite,js,cloudflare,php,github" alt="Tech stack" />
 
-**Live demo:** coming soon on Cloudflare
+**Live demo: [alap.andevbd.workers.dev](https://alap.andevbd.workers.dev)**
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/andevbd/alap)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/andevbd/alap)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template?template=https://github.com/andevbd/alap)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/andevbd/alap)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/andevbd/alap)
 
 </div>
 
@@ -74,6 +80,13 @@ Alap runs anywhere — pick your favourite:
 1. Import this repo into Vercel (Vite is auto-detected).
 2. Add **Storage → Upstash Redis** (free) — it sets the env vars automatically.
 3. Deploy.
+
+### Railway / Render / Netlify
+
+Use the one-click deploy buttons at the top of this README, or connect
+this repo manually — `railway.json`, `render.yaml`, `Procfile` and
+`netlify.toml` are included, so each platform picks up the right build
+and start commands by itself.
 
 ### Localhost / Termux / VPS
 
