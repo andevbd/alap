@@ -129,7 +129,7 @@ After modifying, run `npm run build` again and re-upload `dist/`
 
 - There are **no accounts** and **no database of users**.
 - A chat lives only in temporary storage with a short TTL.
-- Pressing **Next**, **Report**, or leaving
+- Pressing **Next**, **Report**, or leaving (the chat stays on your screen for screenshots)
   deletes the messages immediately.
 - Phone numbers and links are blocked so nobody can pull you off-site.
 

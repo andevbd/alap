@@ -85,12 +85,12 @@ const FEATURES = [
 const STEPS = [
   ['1', 'Pick your country', 'Tell Alap where you are and who you want to meet — worldwide or one country.'],
   ['2', 'Tap Start chatting', 'You are matched with a random stranger in seconds. Say hello.'],
-  ['3', 'Leave no trace', 'Press Next whenever you are done. The whole conversation disappears.']
+  ['3', 'Next stranger', 'Press Next whenever you are done and meet someone new.']
 ];
 
 const FAQS = [
   ['Do I need an account?', 'No. There is no sign-up, no email, no password. Open Alap, tap Start, and you are chatting.'],
-  ['Are my chats saved?', 'No. Messages exist only while the chat is alive and are deleted as soon as it ends — by Next, report, or leaving.'],
+  ['Are my chats saved?', 'No account, no history on our side. When a chat ends it stays on your screen so you can screenshot it, but we never store it.'],
   ['Is there a time limit?', 'No. Talk as long as you like — there is no timer cutting you off. The chat ends only when one of you presses Next or leaves.'],
   ['Can I choose who I talk to?', 'You choose the country, fate chooses the person. Pick worldwide for anyone on Earth, or one country to meet people from there.'],
   ['What if someone is rude?', 'Tap Report. The chat ends instantly, the messages are deleted, and you are matched with someone new.']
@@ -159,7 +159,6 @@ export default function App() {
           sounds.end();
           setEndReason(r.reason || 'left');
           setScreen('ended');
-          setMessages([]);
         } else if (r.status === 'waiting') {
           setScreen('waiting');
         }
@@ -481,7 +480,7 @@ export default function App() {
           <div className="messages" ref={scrollRef}>
             <div className="system-note">
               <Icon name="shield" size={14} />
-              You are chatting with a stranger. This chat deletes itself when it ends.
+              You are chatting with a stranger. Be kind, have fun.
             </div>
             {messages.map((m) => {
               const mine = m.from === userId;
@@ -533,7 +532,7 @@ export default function App() {
                   {endReason === 'reported' ? 'Reported. Chat ended.'
                     : 'The stranger left'}
                 </h3>
-                <p>Every message from that chat has been deleted.</p>
+                <p>The chat stays on your screen — screenshot it if it was funny. Find a new partner?</p>
                 <div className="ended-actions">
                   <button className="start-btn" onClick={start}>
                     <Icon name="chat" size={19} /> New stranger
