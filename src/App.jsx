@@ -365,7 +365,7 @@ export default function App() {
             <div className="hero-visual" aria-hidden="true">
               <div className="phone">
                 <div className="phone-head">
-                  <span className="avatar"><Icon name="user" size={18} /></span>
+                  <img className="avatar-img" src="/avatar-stranger.svg" alt="" />
                   <div>
                     <strong>Stranger</strong>
                     <small>Somewhere on Earth</small>
@@ -463,7 +463,7 @@ export default function App() {
       {(screen === 'chat' || screen === 'ended') && (
         <main className="chat-screen">
           <div className="chat-bar">
-            <span className="avatar"><Icon name="user" size={18} /></span>
+            <img className="avatar-img" src="/avatar-stranger.svg" alt="" />
             <div className="chat-bar-info">
               <strong>Stranger</strong>
               <span className="online-dot">Anonymous chat</span>
@@ -486,6 +486,7 @@ export default function App() {
               const mine = m.from === userId;
               return (
                 <div key={m.id} className={'msg-row' + (mine ? ' mine' : '')}>
+                  <img className="msg-avatar" src={mine ? '/avatar-me.svg' : '/avatar-stranger.svg'} alt="" />
                   <div className="msg-wrap">
                     <div className={'msg' + (mine ? ' mine' : '')}
                       onClick={() => !m.pending && setReactFor(reactFor === m.id ? null : m.id)}>
