@@ -129,7 +129,6 @@ export default function App() {
   const [notice, setNotice] = useState('');
   const [listening, setListening] = useState(false);
   const [emojiOpen, setEmojiOpen] = useState(false);
-  const [voiceLang, setVoiceLang] = useState(null);
   const recRef = useRef(null);
   const draftRef = useRef(null);
   useEffect(() => {
@@ -302,7 +301,7 @@ export default function App() {
     }
     const rec = new SR();
     recRef.current = rec;
-    rec.lang = voiceLang || (country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : (navigator.language || 'en-US'));
+    rec.lang = country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : (navigator.language || 'en-US');
     rec.interimResults = true;
     rec.continuous = true;
     let base = draft ? draft.trim() + ' ' : '';
@@ -630,16 +629,6 @@ export default function App() {
                 />
                 <button className="mic-btn" onClick={() => setEmojiOpen(!emojiOpen)} aria-label="Emoji">
                   <Icon name="smile" size={20} />
-                </button>
-                <button className="lang-chip" title="Voice language"
-                  onClick={() => {
-                    const order = ['bn-BD', 'hi-IN', 'en-US'];
-                    const cur = voiceLang || (country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : 'en-US');
-                    setVoiceLang(order[(order.indexOf(cur) + 1) % order.length]);
-                    sounds.click();
-                  }}>
-                  {(voiceLang || (country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : 'en-US')) === 'bn-BD' ? 'বাংলা'
-                    : (voiceLang || '') === 'hi-IN' ? 'हिन्दी' : 'EN'}
                 </button>
                 <button className={'mic-btn' + (listening ? ' listening' : '')}
                   onClick={startVoice} aria-label="Voice typing" title="Voice typing">
