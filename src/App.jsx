@@ -352,6 +352,17 @@ export default function App() {
           <a href="#how">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
+        <div className="header-pill">
+          <button aria-label="Sound"
+            onClick={() => { const m = !muted; setMuted(m); setMutedState(m); if (!m) sounds.click(); }}>
+            <Icon name={muted ? 'volumeOff' : 'volume'} size={18} />
+          </button>
+          <span />
+          <button aria-label="Theme"
+            onClick={() => { sounds.click(); setTheme(theme === 'light' ? 'dark' : 'light'); }}>
+            <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} />
+          </button>
+        </div>
       </header>
 
       {screen === 'home' && (
@@ -621,17 +632,6 @@ export default function App() {
           )}
         </main>
       )}
-      <div className="side-dock">
-        <button className="dock-btn" aria-label="Sound"
-          onClick={() => { const m = !muted; setMuted(m); setMutedState(m); if (!m) sounds.click(); }}>
-          <Icon name={muted ? 'volumeOff' : 'volume'} size={19} />
-        </button>
-        <span className="dock-sep" />
-        <button className="dock-btn" aria-label="Theme"
-          onClick={() => { sounds.click(); setTheme(theme === 'light' ? 'dark' : 'light'); }}>
-          <Icon name={theme === 'light' ? 'moon' : 'sun'} size={19} />
-        </button>
-      </div>
     </div>
   );
 }
