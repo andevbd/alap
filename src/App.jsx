@@ -113,6 +113,9 @@ export default function App() {
   const [reactFor, setReactFor] = useState(null);
   const [notice, setNotice] = useState('');
   const [listening, setListening] = useState(false);
+  const recRef = useRef(null);
+  const listeningRef = useRef(false);
+  useEffect(() => { listeningRef.current = listening; }, [listening]);
   const scrollRef = useRef(null);
   const screenRef = useRef(screen);
   screenRef.current = screen;
@@ -266,20 +269,36 @@ export default function App() {
       setTimeout(() => setNotice(''), 3500);
       return;
     }
-    if (listening) return;
+    if (listening) {
+      recRef.current?.stop();
+      setListening(false);
+      return;
+    }
     const rec = new SR();
-    rec.lang = navigator.language || 'en-US';
+    recRef.current = rec;
+    rec.lang = country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : (navigator.language || 'en-US');
     rec.interimResults = true;
-    rec.continuous = false;
-    const base = draft ? draft.trim() + ' ' : '';
+    rec.continuous = true;
+    let base = draft ? draft.trim() + ' ' : '';
+    let finalText = '';
     rec.onstart = () => { setListening(true); sounds.click(); };
     rec.onresult = (e) => {
-      let text = '';
-      for (const r of e.results) text += r[0].transcript;
-      setDraft(base + text);
+      let interim = '';
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
+        else interim += e.results[i][0].transcript;
+      }
+      setDraft(base + finalText + interim);
     };
-    rec.onerror = () => setListening(false);
-    rec.onend = () => setListening(false);
+    rec.onerror = (e) => { if (e.error === 'not-allowed') setListening(false); };
+    rec.onend = () => {
+      if (recRef.current === rec && listeningRef.current) {
+        base = base + finalText;
+        finalText = '';
+        try { rec.start(); } catch { setListening(false); }
+      }
+    };
+    setListening(true);
     rec.start();
   };
 
@@ -317,16 +336,6 @@ export default function App() {
           <a href="#how">How it works</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <div className="header-actions">
-          <button className="icon-btn" aria-label="Sound"
-            onClick={() => { const m = !muted; setMuted(m); setMutedState(m); if (!m) sounds.click(); }}>
-            <Icon name={muted ? 'volumeOff' : 'volume'} size={19} />
-          </button>
-          <button className="icon-btn" aria-label="Theme"
-            onClick={() => { sounds.click(); setTheme(theme === 'light' ? 'dark' : 'light'); }}>
-            <Icon name={theme === 'light' ? 'moon' : 'sun'} size={19} />
-          </button>
-        </div>
       </header>
 
       {screen === 'home' && (
@@ -576,6 +585,17 @@ export default function App() {
           )}
         </main>
       )}
+      <div className="side-dock">
+        <button className="dock-btn" aria-label="Sound"
+          onClick={() => { const m = !muted; setMuted(m); setMutedState(m); if (!m) sounds.click(); }}>
+          <Icon name={muted ? 'volumeOff' : 'volume'} size={19} />
+        </button>
+        <span className="dock-sep" />
+        <button className="dock-btn" aria-label="Theme"
+          onClick={() => { sounds.click(); setTheme(theme === 'light' ? 'dark' : 'light'); }}>
+          <Icon name={theme === 'light' ? 'moon' : 'sun'} size={19} />
+        </button>
+      </div>
     </div>
   );
 }

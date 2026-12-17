@@ -474,3 +474,23 @@ img { user-select: none; }
 .msg-row.mine { flex-direction: row; justify-content: flex-end; }
 .msg-row.mine .msg-avatar { order: 2; }
 .msg-row.mine .msg-meta { justify-content: flex-end; }
+
+.side-dock {
+  position: fixed; left: 14px; top: 50%; transform: translateY(-50%);
+  z-index: 60; display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 8px 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: blur(14px); border: 1px solid var(--border);
+  box-shadow: 0 14px 34px rgba(4, 60, 44, .16);
+}
+.dock-btn {
+  width: 42px; height: 42px; border-radius: 50%; border: none;
+  background: transparent; color: var(--brand-dark);
+  display: grid; place-items: center; transition: background .15s, transform .15s;
+}
+[data-theme="dark"] .dock-btn { color: #4fe0b2; }
+.dock-btn:hover { background: var(--surface-2); transform: scale(1.08); }
+.dock-sep { width: 22px; height: 1px; background: var(--border); }
+@media (max-width: 640px) {
+  .side-dock { left: auto; right: 12px; top: auto; bottom: 108px; transform: none; }
+}
