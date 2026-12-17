@@ -137,8 +137,6 @@ export default function App() {
     el.style.height = Math.min(el.scrollHeight, 160) + 'px';
     el.scrollTop = el.scrollHeight;
   }, [draft]);
-  const listeningRef = useRef(false);
-  useEffect(() => { listeningRef.current = listening; }, [listening]);
   const scrollRef = useRef(null);
   const screenRef = useRef(screen);
   screenRef.current = screen;
