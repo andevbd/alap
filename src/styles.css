@@ -542,3 +542,6 @@ img { user-select: none; }
 [data-theme="dark"] .header-pill button { color: #4fe0b2; }
 .header-pill button:hover { transform: scale(1.1) rotate(-4deg); }
 .header-pill span { width: 1px; height: 20px; background: var(--border); margin: 0 3px; }
+
+.chat-bar { width: 100%; }
+.chat-bar .next-btn { margin-left: auto; }
