@@ -553,3 +553,11 @@ img { user-select: none; }
 }
 
 .emoji-row button .ios-emoji { width: 30px; height: 30px; }
+
+.composer { align-items: flex-end; }
+.composer textarea {
+  flex: 1; border: none; outline: none; background: none; color: var(--text);
+  font: inherit; font-size: 16px; min-width: 0; resize: none;
+  line-height: 1.45; max-height: 160px; overflow-y: auto; padding: 12px 4px;
+  font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Color Emoji', sans-serif;
+}

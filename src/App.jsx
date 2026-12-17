@@ -130,6 +130,14 @@ export default function App() {
   const [listening, setListening] = useState(false);
   const [emojiOpen, setEmojiOpen] = useState(false);
   const recRef = useRef(null);
+  const draftRef = useRef(null);
+  useEffect(() => {
+    const el = draftRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+    el.scrollTop = el.scrollHeight;
+  }, [draft]);
   const listeningRef = useRef(false);
   useEffect(() => { listeningRef.current = listening; }, [listening]);
   const scrollRef = useRef(null);
@@ -612,12 +620,14 @@ export default function App() {
                 </div>
               )}
               <div className="composer">
-                <input
+                <textarea
+                  ref={draftRef}
                   value={draft}
+                  rows={1}
                   placeholder={listening ? 'Listening… speak now' : 'Type a message…'}
                   maxLength={1000}
                   onChange={(e) => onDraft(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === 'Enter') send(); }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
                 />
                 <button className="mic-btn" onClick={() => setEmojiOpen(!emojiOpen)} aria-label="Emoji">
                   <Icon name="smile" size={20} />
