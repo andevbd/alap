@@ -56,14 +56,99 @@ Alap runs anywhere — pick your favourite:
 
 ### cPanel shared hosting (easiest, no Node.js needed)
 
-1. Download this repository as a ZIP (**Code → Download ZIP**) and unzip it.
-2. In cPanel **File Manager**, open `public_html` (or your subdomain folder).
-3. Upload **everything inside the `dist/` folder** plus these two items from the `cpanel/` folder:
-   - `cpanel/api/` → upload as `api/`
-   - `cpanel/.htaccess` → upload as `.htaccess`
-4. Make sure the folder is writable by PHP (755 is fine) — Alap creates an
-   `alap-data/` folder by itself and blocks it from the web.
-5. Open your domain. Done. PHP 7.4+ is all you need.
+You need: a domain or subdomain on cPanel, PHP 7.4 or newer
+(cPanel → **Select PHP Version**), and File Manager access. That is all —
+no Node.js, no database, no terminal.
+
+**Step 1 — decide where it will live**
+
+- Main domain (`yourdomain.com`): the folder is `public_html`.
+- Subdomain (`chat.yourdomain.com`): create it first in cPanel →
+  **Domains → Create a New Domain**, and note its document root folder
+  (usually `public_html/chat` or a folder named after the subdomain).
+  Everything below goes into **that** folder, not `public_html`.
+
+**Step 2 — prepare the files on your computer**
+
+1. Download this repository: green **Code** button → **Download ZIP**, then unzip.
+2. Make one new empty folder, for example `alap-upload`.
+3. Copy **everything inside the `dist/` folder** into `alap-upload`
+   (you should see `index.html`, `assets/`, `logo.svg`, `favicon.svg`,
+   `avatar-anon.svg`).
+4. From the `cpanel/` folder, copy the `api/` folder and the `.htaccess`
+   file into `alap-upload` too.
+5. Zip the **contents** of `alap-upload` (select the files inside, not the
+   folder itself) so `index.html` sits at the top of the zip.
+
+Final structure inside your domain folder must look like this:
+
+```
+public_html/            <- or your subdomain folder
+  index.html
+  .htaccess
+  assets/
+  logo.svg
+  favicon.svg
+  avatar-anon.svg
+  api/
+    chat.php
+```
+
+**Step 3 — upload and extract**
+
+1. cPanel → **File Manager** → open `public_html` (or the subdomain folder).
+2. If an old `index.html` / `index.php` from the host is there, delete it.
+3. **Upload** your zip, then right-click it → **Extract** into the same folder.
+4. Delete the zip after extracting.
+5. If you cannot see `.htaccess`, click **Settings** (top right of File
+   Manager) and turn on **Show Hidden Files**. The `.htaccess` file must be
+   there — it routes `/api/chat` to the PHP engine and handles page reloads.
+6. Permissions: folders `755`, files `644` (File Manager → right-click →
+   **Change Permissions**). Do not use `777`.
+7. Open your domain. The site should load. Open it in a second browser or
+   phone and start a chat on both — they should match each other.
+
+On first use the site creates an `alap-data/` folder by itself for live chat
+state and blocks it from the web with its own `.htaccess`. Do not delete it
+while people are chatting; it cleans itself up.
+
+**If something looks wrong**
+
+- Blank page or old host page: you extracted into the wrong folder, or an old
+  `index.php` is still there. Check the structure above.
+- Page loads but matching never happens: `.htaccess` is missing, or your host
+  does not allow `mod_rewrite`. Re-upload `.htaccess` and check
+  `yourdomain.com/api/chat` does not return a 404 page.
+- Logo/favicon missing: `logo.svg` / `favicon.svg` were not copied from `dist/`.
+- Changed the name or code? Run `npm run build` on your computer and repeat
+  Step 2–3 with the new `dist/`. There is no build step on the server.
+
+**Optional: install from the cPanel Terminal instead**
+
+Only if your host gives you Terminal (many shared hosts do not — File Manager
+above is the normal way). This clones the repo and copies the ready files
+into place; it does not need Node.js:
+
+```bash
+cd ~
+git clone https://github.com/andevbd/alap.git alap-src
+cp -r alap-src/dist/. ~/public_html/
+cp -r alap-src/cpanel/api ~/public_html/api
+cp alap-src/cpanel/.htaccess ~/public_html/.htaccess
+```
+
+For a subdomain, replace `~/public_html` with that subdomain's folder.
+If your host **does** have Node.js (cPanel → **Setup Node.js App** or
+`node -v` works in Terminal) and you want to build from source:
+
+```bash
+cd ~/alap-src
+npm install
+npm run build
+cp -r dist/. ~/public_html/
+cp -r cpanel/api ~/public_html/api
+cp cpanel/.htaccess ~/public_html/.htaccess
+```
 
 ### Cloudflare Workers (free, from GitHub — recommended)
 
