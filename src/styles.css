@@ -515,3 +515,11 @@ img { user-select: none; }
 }
 [data-theme="dark"] .icebreakers button { color: #4fe0b2; }
 .icebreakers button:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }
+
+.msg, .composer input, .reply-preview span, .msg-quote {
+  font-family: 'Plus Jakarta Sans', 'Hind Siliguri', 'Noto Color Emoji', sans-serif;
+}
+.ios-emoji {
+  width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin: 0 1px;
+  display: inline-block;
+}

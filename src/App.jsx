@@ -96,6 +96,21 @@ const FAQS = [
   ['What if someone is rude?', 'Tap Report. The chat ends instantly, the messages are deleted, and you are matched with someone new.']
 ];
 
+
+const EMOJI_RE = /(\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*)/gu;
+function renderText(text) {
+  const parts = text.split(EMOJI_RE).filter(Boolean);
+  return parts.map((part, i) => {
+    if (/^\p{Extended_Pictographic}/u.test(part)) {
+      const code = [...part].map((c) => c.codePointAt(0).toString(16)).filter((c) => c !== 'fe0f').join('-');
+      return <img key={i} className="ios-emoji" alt={part}
+        src={`https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/${code}.png`}
+        onError={(e) => { e.currentTarget.replaceWith(part); }} />;
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [theme, setTheme] = useState(() => localStorage.getItem('alap-theme') || 'light');
@@ -498,7 +513,7 @@ export default function App() {
                     <div className={'msg' + (mine ? ' mine' : '')}
                       onClick={() => !m.pending && setReactFor(reactFor === m.id ? null : m.id)}>
                       {m.replyTo && <div className="msg-quote">{m.replyTo}</div>}
-                      <span>{m.text}</span>
+                      <span>{renderText(m.text)}</span>
                       {m.reaction && (
                         <span className="msg-reaction"><ReactionIcon name={m.reaction} size={17} /></span>
                       )}
