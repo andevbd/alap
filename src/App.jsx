@@ -127,9 +127,7 @@ export default function App() {
   const [replyTo, setReplyTo] = useState(null);
   const [reactFor, setReactFor] = useState(null);
   const [notice, setNotice] = useState('');
-  const [listening, setListening] = useState(false);
   const [emojiOpen, setEmojiOpen] = useState(false);
-  const recRef = useRef(null);
   const draftRef = useRef(null);
   useEffect(() => {
     const el = draftRef.current;
@@ -147,7 +145,7 @@ export default function App() {
   const seenSentRef = useRef(0);
   const typingSentRef = useRef(0);
 
-  useEffect(() => { const id = setTimeout(() => setLoading(false), 1400); return () => clearTimeout(id); }, []);
+  useEffect(() => { const id = setTimeout(() => setLoading(false), 2000); return () => clearTimeout(id); }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('alap-theme', theme);
@@ -286,46 +284,6 @@ export default function App() {
   };
 
 
-  const startVoice = () => {
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      setNotice('Voice typing is not supported in this browser. Try Chrome.');
-      setTimeout(() => setNotice(''), 3500);
-      return;
-    }
-    if (listening) {
-      sounds.voiceStop();
-      recRef.current?.stop();
-      setListening(false);
-      return;
-    }
-    const rec = new SR();
-    recRef.current = rec;
-    rec.lang = country === 'BD' ? 'bn-BD' : country === 'IN' ? 'hi-IN' : (navigator.language || 'en-US');
-    rec.interimResults = true;
-    rec.continuous = true;
-    let base = draft ? draft.trim() + ' ' : '';
-    let finalText = '';
-    rec.onstart = () => { setListening(true); sounds.voiceStart(); };
-    rec.onresult = (e) => {
-      let interim = '';
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        if (e.results[i].isFinal) finalText += e.results[i][0].transcript + ' ';
-        else interim += e.results[i][0].transcript;
-      }
-      setDraft(base + finalText + interim);
-    };
-    rec.onerror = (e) => { if (e.error === 'not-allowed') setListening(false); };
-    rec.onend = () => {
-      if (recRef.current === rec && listeningRef.current) {
-        base = base + finalText;
-        finalText = '';
-        try { rec.start(); } catch { setListening(false); }
-      }
-    };
-    setListening(true);
-    rec.start();
-  };
 
   const countryOptions = COUNTRIES.map((c) => ({ value: c.code, label: c.name, flag: flagUrl(c.code) }));
   const prefOptions = [
@@ -336,13 +294,16 @@ export default function App() {
   if (loading) {
     return (
       <div className="preloader">
-        <img src="/logo.svg" alt="Alap" className="preloader-logo" />
+        <div className="preloader-ring">
+          <img src="/logo.svg" alt="Alap" className="preloader-logo" />
+        </div>
         <div className="preloader-name">
           {'Alap'.split('').map((ch, i) => (
-            <span key={i} style={{ animationDelay: `${i * 0.12}s` }}>{ch}</span>
+            <span key={i} style={{ animationDelay: `${0.25 + i * 0.11}s` }}>{ch}</span>
           ))}
         </div>
-        <div className="preloader-bar"><span /></div>
+        <p className="preloader-tag">Talk to a stranger. Leave no trace.</p>
+        <div className="preloader-dots"><span /><span /><span /></div>
       </div>
     );
   }
@@ -622,17 +583,13 @@ export default function App() {
                   ref={draftRef}
                   value={draft}
                   rows={1}
-                  placeholder={listening ? 'Listening… speak now' : 'Type a message…'}
+                  placeholder="Type a message…"
                   maxLength={1000}
                   onChange={(e) => onDraft(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}
                 />
                 <button className="mic-btn" onClick={() => setEmojiOpen(!emojiOpen)} aria-label="Emoji">
                   <Icon name="smile" size={20} />
-                </button>
-                <button className={'mic-btn' + (listening ? ' listening' : '')}
-                  onClick={startVoice} aria-label="Voice typing" title="Voice typing">
-                  <Icon name="mic" size={20} />
                 </button>
                 <button className="send-btn" onClick={send} disabled={!draft.trim()} aria-label="Send">
                   <Icon name="send" size={19} />
