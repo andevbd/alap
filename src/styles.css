@@ -469,3 +469,8 @@ img { user-select: none; }
 }
 .msg-row { display: flex; gap: 8px; align-items: flex-end; }
 .msg-row.mine { flex-direction: row-reverse; }
+
+.msg-row { justify-content: flex-start; }
+.msg-row.mine { flex-direction: row; justify-content: flex-end; }
+.msg-row.mine .msg-avatar { order: 2; }
+.msg-row.mine .msg-meta { justify-content: flex-end; }
