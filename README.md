@@ -140,6 +140,19 @@ Alap is free and open source. If it helped you, consider supporting
 
 **[Donate at andevbd.com/donate](https://andevbd.com/donate)**
 
+## Make it yours (rename / rebrand)
+
+Yes, you can rename it. This project is MIT licensed, so you are free to use it,
+change it and run your own copy under your own name.
+
+1. Open `src/config.js` and change `APP_NAME` and `APP_TAGLINE`.
+2. Replace `public/logo.svg` and `public/favicon.svg` with your own logo.
+3. Update the `<title>` and meta tags in `index.html`.
+4. Run `npm run build`, then deploy again (or re-upload the `dist/` folder on cPanel).
+
+That is all. The name on the home page, header, preloader and footer comes from
+that one config file.
+
 ## License
 
 [MIT](LICENSE) — free to use, modify and host. A credit to

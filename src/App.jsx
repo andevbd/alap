@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon, ReactionIcon, REACTIONS } from './icons.jsx';
 import { COUNTRIES, flagUrl, countryName } from './countries.js';
 import { sounds, isMuted, setMuted } from './sounds.js';
+import { APP_NAME, APP_TAGLINE } from './config.js';
 
 const userId =
   sessionStorage.getItem('alap-uid') ||
@@ -83,13 +84,13 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  ['1', 'Pick your country', 'Tell Alap where you are and who you want to meet — worldwide or one country.'],
+  ['1', 'Pick your country', 'Tell us where you are and who you want to meet — worldwide or one country.'],
   ['2', 'Tap Start chatting', 'You are matched with a random stranger in seconds. Say hello.'],
   ['3', 'Next stranger', 'Press Next whenever you are done and meet someone new.']
 ];
 
 const FAQS = [
-  ['Do I need an account?', 'No. There is no sign-up, no email, no password. Open Alap, tap Start, and you are chatting.'],
+  ['Do I need an account?', 'No. There is no sign-up, no email, no password. Open the site, tap Start, and you are chatting.'],
   ['Are my chats saved?', 'No account, no history on our side. When a chat ends it stays on your screen so you can screenshot it, but we never store it.'],
   ['Is there a time limit?', 'No. Talk as long as you like — there is no timer cutting you off. The chat ends only when one of you presses Next or leaves.'],
   ['Can I choose who I talk to?', 'You choose the country, fate chooses the person. Pick worldwide for anyone on Earth, or one country to meet people from there.'],
@@ -252,7 +253,7 @@ export default function App() {
       const r = await api('send', { text, tag, replyTo: optimistic.replyTo });
       if (r.error === 'blocked') {
         setMessages((m) => m.filter((x) => x.id !== optimistic.id));
-        setNotice('Phone numbers and links are not allowed on Alap.');
+        setNotice('Phone numbers and links are not allowed here.');
         setTimeout(() => setNotice(''), 3500);
       } else if (r.msg) {
         setMessages((m) => m.map((x) => (x.id === optimistic.id ? r.msg : x)));
@@ -295,14 +296,14 @@ export default function App() {
     return (
       <div className="preloader">
         <div className="preloader-ring">
-          <img src="/logo.svg" alt="Alap" className="preloader-logo" />
+          <img src="/logo.svg" alt={APP_NAME} className="preloader-logo" />
         </div>
         <div className="preloader-name">
-          {'Alap'.split('').map((ch, i) => (
+          {APP_NAME.split('').map((ch, i) => (
             <span key={i} style={{ animationDelay: `${0.25 + i * 0.11}s` }}>{ch}</span>
           ))}
         </div>
-        <p className="preloader-tag">Talk to a stranger. Leave no trace.</p>
+        <p className="preloader-tag">{APP_TAGLINE}</p>
         <div className="preloader-dots"><span /><span /><span /></div>
       </div>
     );
@@ -315,7 +316,7 @@ export default function App() {
       <header className="header">
         <a className="brand" href="#" onClick={(e) => { e.preventDefault(); if (screen === 'chat' || screen === 'waiting') leave(); else setScreen('home'); }}>
           <img src="/logo.svg" alt="" />
-          <span>Alap</span>
+          <span>{APP_NAME}</span>
         </a>
         <nav className="nav">
           <a href="#features">Features</a>
@@ -342,7 +343,7 @@ export default function App() {
               <span className="badge"><Icon name="shield" size={15} /> 100% anonymous · No sign-up</span>
               <h1>Talk to a stranger.<br /><em>Leave no trace.</em></h1>
               <p className="hero-sub">
-                Alap matches you with a random person anywhere on Earth for a
+                {APP_NAME} matches you with a random person anywhere on Earth for a
                 conversation with no time limit. No account, no history — when the chat
                 ends, every word disappears with it.
               </p>
@@ -397,7 +398,7 @@ export default function App() {
           </section>
 
           <section className="section" id="features">
-            <h2>Why people choose Alap</h2>
+            <h2>Why people choose {APP_NAME}</h2>
             <p className="section-sub">Built to be safer, faster and more honest than the old stranger-chat sites.</p>
             <div className="feature-grid">
               {FEATURES.map(([icon, title, text]) => (
@@ -442,7 +443,7 @@ export default function App() {
           <footer className="footer">
             <img src="/logo.svg" alt="" />
             <div>
-              <strong>Alap</strong>
+              <strong>{APP_NAME}</strong>
               <span>Anonymous stranger chat · Messages are never stored</span>
             </div>
             <span className="footer-credit">Made by AN DEV BD</span>
