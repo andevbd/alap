@@ -113,6 +113,7 @@ export default function App() {
   const [reactFor, setReactFor] = useState(null);
   const [notice, setNotice] = useState('');
   const [listening, setListening] = useState(false);
+  const [emojiOpen, setEmojiOpen] = useState(false);
   const recRef = useRef(null);
   const listeningRef = useRef(false);
   useEffect(() => { listeningRef.current = listening; }, [listening]);
@@ -478,11 +479,8 @@ export default function App() {
               <span className="online-dot">Anonymous chat</span>
             </div>
             
-            <button className="bar-btn" onClick={() => next('report')} title="Report">
-              <Icon name="flag" size={17} /><span>Report</span>
-            </button>
             <button className="bar-btn next-btn" onClick={() => next('next')}>
-              <Icon name="next" size={17} /><span>Next</span>
+              <Icon name="next" size={17} /><span>Change</span>
             </button>
           </div>
 
@@ -524,12 +522,26 @@ export default function App() {
                           onClick={() => { setReplyTo(m); setReactFor(null); sounds.click(); }}>
                           <Icon name="reply" size={17} /> Reply
                         </button>
+                        <button className="react-reply"
+                          onClick={() => { navigator.clipboard?.writeText(m.text); setReactFor(null); sounds.click(); }}>
+                          <Icon name="copy" size={16} /> Copy
+                        </button>
                       </div>
                     )}
                   </div>
                 </div>
               );
             })}
+            {screen === 'chat' && messages.length === 0 && (
+              <div className="icebreakers">
+                <p>Say hello — or tap one:</p>
+                <div>
+                  {['Hi! Where are you from?', 'What are you doing right now?', 'Tell me something funny'].map((q) => (
+                    <button key={q} onClick={() => { setDraft(q); }}>{q}</button>
+                  ))}
+                </div>
+              </div>
+            )}
             {typing && screen === 'chat' && (
               <div className="msg-row">
                 <div className="msg typing-msg"><span /><span /><span /></div>
@@ -539,8 +551,7 @@ export default function App() {
               <div className="ended-card">
                 <img src="/logo.svg" alt="" />
                 <h3>
-                  {endReason === 'reported' ? 'Reported. Chat ended.'
-                    : 'The stranger left'}
+                  'The stranger left'
                 </h3>
                 <p>The chat stays on your screen — screenshot it if it was funny. Find a new partner?</p>
                 <div className="ended-actions">
@@ -565,6 +576,13 @@ export default function App() {
                   </button>
                 </div>
               )}
+              {emojiOpen && (
+                <div className="emoji-row">
+                  {['😀','😂','😍','😎','🤔','😴','🥳','😭','🔥','❤️','👍','🙏','🎉','👀','💯','🤝'].map((e) => (
+                    <button key={e} onClick={() => { setDraft(draft + e); sounds.click(); }}>{e}</button>
+                  ))}
+                </div>
+              )}
               <div className="composer">
                 <input
                   value={draft}
@@ -573,6 +591,9 @@ export default function App() {
                   onChange={(e) => onDraft(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') send(); }}
                 />
+                <button className="mic-btn" onClick={() => setEmojiOpen(!emojiOpen)} aria-label="Emoji">
+                  <Icon name="smile" size={20} />
+                </button>
                 <button className={'mic-btn' + (listening ? ' listening' : '')}
                   onClick={startVoice} aria-label="Voice typing" title="Voice typing">
                   <Icon name="mic" size={20} />

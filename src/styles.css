@@ -494,3 +494,24 @@ img { user-select: none; }
 @media (max-width: 640px) {
   .side-dock { left: auto; right: 12px; top: auto; bottom: 108px; transform: none; }
 }
+
+.emoji-row {
+  display: flex; flex-wrap: wrap; gap: 4px; padding: 10px 12px; margin-bottom: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(4, 60, 44, .12); animation: bubbleIn .25s ease both;
+}
+.emoji-row button {
+  font-size: 23px; background: none; border: none; padding: 5px 7px;
+  border-radius: 12px; transition: transform .12s, background .12s;
+}
+.emoji-row button:hover { transform: scale(1.25); background: var(--surface-2); }
+.icebreakers { text-align: center; margin: 26px auto 6px; max-width: 420px; }
+.icebreakers p { color: var(--muted); font-size: 14px; margin-bottom: 12px; }
+.icebreakers div { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.icebreakers button {
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
+  border: 1.5px solid var(--brand); color: var(--brand-dark); background: var(--surface);
+  transition: transform .15s, background .15s, color .15s;
+}
+[data-theme="dark"] .icebreakers button { color: #4fe0b2; }
+.icebreakers button:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }

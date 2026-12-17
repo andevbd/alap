@@ -2,7 +2,7 @@ import {
   MessageCircle, Send, ChevronsRight, Flag, Moon, Sun, Users, User,
   ShieldCheck, EyeOff, Zap, X, Check, CheckCheck, Search, Globe, Clock,
   Volume2, VolumeX, ChevronDown, Reply, Languages, Trash2, Lock, Ban,
-  Timer, Mic
+  Timer, Mic, Smile, Copy
 } from 'lucide-react';
 
 const LUCIDE = {
@@ -12,7 +12,7 @@ const LUCIDE = {
   checkCheck: CheckCheck, ticks: CheckCheck, search: Search, globe: Globe,
   clock: Clock, timer: Timer, volume: Volume2, volumeX: VolumeX,
   volumeOff: VolumeX, chevron: ChevronDown, reply: Reply,
-  languages: Languages, trash: Trash2, lock: Lock, block: Ban, mic: Mic
+  languages: Languages, trash: Trash2, lock: Lock, block: Ban, mic: Mic, smile: Smile, copy: Copy
 };
 
 export function Icon({ name, size = 20, className }) {
