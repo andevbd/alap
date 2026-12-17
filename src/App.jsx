@@ -605,7 +605,9 @@ export default function App() {
               {emojiOpen && (
                 <div className="emoji-row">
                   {['😀','😂','😍','😎','🤔','😴','🥳','😭','🔥','❤️','👍','🙏','🎉','👀','💯','🤝'].map((e) => (
-                    <button key={e} onClick={() => { setDraft(draft + e); sounds.click(); }}>{e}</button>
+                    <button key={e} onClick={() => { setDraft(draft + e); sounds.click(); }}>
+                      {renderText(e)}
+                    </button>
                   ))}
                 </div>
               )}

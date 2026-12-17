@@ -545,3 +545,11 @@ img { user-select: none; }
 
 .chat-bar { width: 100%; }
 .chat-bar .next-btn { margin-left: auto; }
+
+.composer-wrap { position: relative; }
+.emoji-row {
+  position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 50;
+  margin-bottom: 0;
+}
+
+.emoji-row button .ios-emoji { width: 30px; height: 30px; }
